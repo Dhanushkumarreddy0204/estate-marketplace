@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: estate-marketplace-api
+    runtime: node
+    plan: starter
+    numInstances: 1
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/session
+    disk:
+      name: estate-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22.17.0"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: "0.0.0.0"
+      - key: ESTATE_DATA
+        value: /var/data
+      - key: APP_ORIGIN
+        sync: false
+      - key: ESTATE_DOCUMENT_KEY
+        sync: false
